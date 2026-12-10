@@ -1,0 +1,52 @@
+{
+  "name": "scales",
+  "version": 20,
+  "interface": 1,
+  "build": "build_scales_v20",
+  "sources": [
+    "examples/scales/scales.cpp",
+    "examples/scales/scales_card.s",
+    "examples/scales/scales_pictures.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [
+    {
+      "name": "scales.svg",
+      "file": "examples/scales/scales.svg"
+    }
+  ],
+  "card": {
+    "level": 5,
+    "frame": "scales_frame",
+    "pick": null,
+    "pictures": true,
+    "input": "scales_input",
+    "folders": [
+      {
+        "name": "scales",
+        "place": "scales",
+        "shown": false
+      }
+    ],
+    "asks": [
+      {
+        "kind": "sequencer",
+        "name": "scales",
+        "synth_only": false,
+        "all_midi": true,
+        "shown": null,
+        "tick": "scales_tick",
+        "key": "scales_key",
+        "run": "scales_run",
+        "octave": null,
+        "playing": null
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}
