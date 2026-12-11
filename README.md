@@ -4,6 +4,10 @@ A scale quantizer, chord generator and arpeggiator for the Teenage Engineering O
 
 ![Scales interface on OP-1 Field: E-flat major pentatonic, augmented chord mode, chords off, with mapped keyboard labels](docs/images/scales-screenshot.png)
 
+## Related OP-XY version
+
+The enhancements developed for this OP-1 Field port have also been ported back to OP-XY as [Scales Plus for Open-XY](https://github.com/iofthebehodler/scales-plus-open-xy), a direct fork of MartinfraDD's original Scales. It uses an independent machine ID and can coexist with the original player. See its [user manual](https://github.com/iofthebehodler/scales-plus-open-xy#user-manual) for OP-XY controls and installation.
+
 ## Download
 
 **[Download scales.pack (v20)](https://github.com/iofthebehodler/scales-open-field/releases/download/v20/scales.pack)** · [Release notes](https://github.com/iofthebehodler/scales-open-field/releases/tag/v20)
