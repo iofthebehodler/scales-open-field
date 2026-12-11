@@ -1,0 +1,13 @@
+{
+  "changes": [
+    {
+      "version": 20,
+      "items": [
+        "Initial public Open-Field release.",
+        "Twelve scales, five note fitting modes and extended chords.",
+        "Tempo-synchronized arpeggiator with adjustable direction, gate and octave range.",
+        "Color-coded keyboard mapping and automatic settings persistence."
+      ]
+    }
+  ]
+}
