@@ -4,6 +4,12 @@ A scale quantizer, chord generator and arpeggiator for the Teenage Engineering O
 
 ![Scales interface on OP-1 Field: E-flat major pentatonic, augmented chord mode, chords off, with mapped keyboard labels](docs/images/scales-screenshot.png)
 
+## Download
+
+**[Download scales.pack (v20)](https://github.com/iofthebehodler/scales-open-field/releases/download/v20/scales.pack)** · [Release notes](https://github.com/iofthebehodler/scales-open-field/releases/tag/v20)
+
+Requires OP-1 Field OS 1.7.3 with open-field and a compatible `base.pack`. Copy the downloaded file into the `packs` directory in USB disk mode and restart. No compilation is required.
+
 ## Features
 
 - Twelve scales and five note-fitting modes, including white-key remapping.
@@ -50,7 +56,7 @@ for t in engine arp integration render persist; do
 done
 ```
 
-All five suites pass for this source snapshot. Desktop tests do not replace Blackfin compilation or testing on the device. The compiled pack is not included in this source repository.
+All five suites pass for this source snapshot. Desktop tests do not replace Blackfin compilation or testing on the device. The compiled pack is available separately from the GitHub release linked above.
 
 ## Credits and license
 
