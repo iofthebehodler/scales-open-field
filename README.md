@@ -63,9 +63,9 @@ All four desktop suites passed for the v44 source. They do not substitute for na
 
 ## Build identification
 
-The supplied v44 test binary retains internal pack version 43 because the v44 test archive inadvertently retained the v43 recipe. The public source recipe now specifies 44; rebuilding produces an internally versioned v44 pack. The supplied binary is preserved byte-for-byte, not modified or independently rebuilt.
+Release v44 uses internal pack version 44.
 
-SHA-256 of supplied pack: `805f030178e76ee7e0c4baaa942f2ea7f678e3df012217954c9242a4b2fc4442`.
+SHA-256 of compiled pack: `ea46d539130f069ab62f032103056832b1c8f5984f1ab57949387acb4a1db2b9`.
 
 ## Credits and license
 
