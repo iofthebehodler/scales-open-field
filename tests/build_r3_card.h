@@ -5,7 +5,6 @@ struct Op1fCard{};
 struct Op1fInput {unsigned bytes,what,key;int turn;unsigned mode,screen,shift,mine;};
 struct Op1fFrame{unsigned bytes; const Op1fCard* page; void* canvas;unsigned shift;unsigned ms,disk,popup;};
 struct Op1fKey{unsigned bytes,what,host;int key;unsigned note,velocity,shift,from;};
-struct Op1fTick{unsigned bytes,host,pulse,count,tempo,us,clock,jumped;};
 enum {OP1F_DOWN=1,OP1F_UP=3,OP1F_TURN=4,OP1F_FROM_MIDI=1};
 static unsigned op1f_mask(){return 0;}static void op1f_unmask(unsigned){}
 static int op1f_page_stand_in(const Op1fCard*,unsigned,void*){return 1;}

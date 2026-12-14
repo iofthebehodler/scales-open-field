@@ -1,0 +1,5 @@
+.DS_Store
+*.pack
+*.o
+build/
+out/

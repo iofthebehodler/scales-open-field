@@ -1,56 +1,50 @@
-# Scales
+# Scales — user manual (v44)
 
-Scale quantizer, chord generator and tempo-synchronized arpeggiator for OP-1 Field.
+Select Scales in the OP-1 Field sequencer selection interface. Turn the red encoder to choose SCALE or CHORD. There is one menu page; the arpeggiator has been removed.
 
-![Scales main page](docs/images/scales-screenshot.png)
+| Encoder | SCALE | CHORD |
+|---|---|---|
+| Blue | KEY | CHORD |
+| Ochre | SCALE | QUALITY |
+| Grey | FIT | VOICE |
+| Red | PLAY | PLAY |
 
-## Main page
+## SCALE
 
-Select Scales from the sequencer selection interface. Press any encoder to switch between the main and arpeggiator pages.
+KEY selects the tonic. SCALE offers major, minor, Dorian, Phrygian, Lydian, Mixolydian, Locrian, harmonic minor, melodic minor, major pentatonic, minor pentatonic and blues.
 
-- `blue`: KEY, the root note
-- `ochre`: SCALE, the musical scale
-- `grey`: MODE, the chord quality
-- `red`: CHORD, the chord type
+FIT: WHITE (default) maps successive physical white keys to successive scale degrees, anchored at physical C; black keys are muted. MUTE preserves native pitches and silences notes outside the selected scale. For scales with fewer than seven degrees WHITE may span a different audible range than the physical keyboard.
 
-## Scales and note fitting
+![WHITE mapping](docs/images/scale-white.png)
 
-Choose from major, minor, Dorian, Phrygian, Lydian, Mixolydian, Locrian, harmonic minor, melodic minor, major pentatonic, minor pentatonic and blues.
+![MUTE mapping](docs/images/scale-mute.png)
 
-Hold `shift`, turn `grey`
+White marks tonic notes, light grey other available notes, dark grey muted keys, and blue sounding notes. The labels show mapped pitches; disabled keys have no label.
 
-The FIT heading becomes brighter while shift is held.
+## CHORD
 
-- NEAR: nearest scale note, preferring the lower note in a tie.
-- DOWN: nearest scale note at or below the input.
-- UP: nearest scale note at or above the input.
-- MUTE: silence notes outside the scale.
-- WHITE: map successive white keys to successive scale degrees; black keys are disabled.
+![CHORD operation](docs/images/chord.png)
 
-WHITE is the factory default. The keyboard diagram labels mapped pitches; blue identifies the root and green indicates sounding pitches.
+The pressed pitch determines the harmonic root, independently of SCALE settings. CHORD selects 3RD, TRIAD, 7TH, 6TH, MAJ7, 9TH, ADD9, 11TH or 13TH. QUALITY selects MAJ, MIN, DIM, AUG, SUS2 or SUS4. These set third and fifth intervals where applicable; named extensions use conventional fixed intervals. VOICE selects a context-sensitive arrangement:
 
-## Chords
+| VOICE | Function |
+|---|---|
+| ROOT | Root position |
+| INV1–INV3 | Successive inversions |
+| OPEN, OPEN1, OPEN2 | Open voicings of root position or inversions |
+| LOW | Root down an octave |
+| BASS, BASS1, BASS2 | Additional low root with root position or inversions |
+| WIDE | Low root and raised inner tone |
+| DBL | Additional upper root |
+| DROP2, DROP3 | Lower second- or third-highest tone by an octave |
 
-MODE selects SCALE (diatonic), MAJ, MIN, DIM, AUG, SUS2 or SUS4.
+Unavailable and duplicate arrangements are skipped; an invalid selection returns to ROOT. Turning CHORD, QUALITY or VOICE while holding a trigger regenerates the chord using the original root and velocity. Up to eight distinct notes can sound for a full 13th with added bass. Notes are not folded into the keyboard range; pitches outside MIDI 0–127 are omitted.
 
-CHORD selects OFF, 3RD, TRIAD, 7TH, 6TH, MAJ7, 9TH, ADD9, 11TH or 13TH.
+The diagram represents the physical F-to-E two-octave keyboard. Blue marks physically held keys and sounding root pitch classes; white marks other sounding chord tones; dark grey marks inactive keys. Pressing an already-sounding chord tone while its trigger is held allows silent fingering practice; this supplementary key does not generate another chord. Dots beneath the keyboard show distinct sounding pitches below (left) or above (right) the displayed range, capped at three per side. The first dot is blue if that side includes a sounding root; other dots are white. No dots appear when no notes are outside the range or in SCALE operation.
 
-SCALE builds chords from scale degrees, with conventional intervals for named extensions. Fixed qualities use chromatic intervals and can produce notes outside the selected scale. OFF plays single mapped notes.
+## Settings and installation
 
-## Arpeggiator
-
-Press any encoder to open the arpeggiator page.
-
-- `blue`: RATE, from OFF through quarter, eighth, sixteenth and thirty-second notes with triplets, plus 1/64.
-- `ochre`: DIRECTION, UP, DOWN, UP/DN, U/R/D, RAND or ORDER.
-- `grey`: LENGTH, STAC (about 25%), NORM (about 55%) or LEG (full step). Short rates round to whole clock ticks.
-- `red`: RANGE, one to four octaves.
-
-Hold keys to arpeggiate their mapped notes or generated chords. RATE OFF disables arpeggiation. LENGTH changes articulation, not tempo.
-
-## Settings
-
-Musical settings save automatically after about 750 ms without adjustments and restore on restart. The player opens on the main page.
+Settings are automatically saved after about 750 ms without changes, with USB disk mode excluding writes. SCALE and CHORD retain their respective parameters. See the [README](README.md) for installation, compatibility and recovery.
 
 ## Credits
 

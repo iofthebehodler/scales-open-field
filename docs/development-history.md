@@ -1,3 +1,6 @@
+## v44
+- Slightly darkened non-root in-scale notes in SCALE mode for improved contrast.
+
 # Scales v20 for OP-1 Field / open-field
 
 Based on hardware-validated v13. Build: `bash ./build_scales.sh ~/op1-development/open-field`. Install out/scales.pack only if build succeeds. Keep v13 as rollback. Automatic persistence added in v18.
@@ -21,3 +24,34 @@ V17: played-note green #72BD94 in both renderers; dual MODE / FIT heading with i
 V18: FIT defaults to WHITE (0x400). All five basic settings and four arp settings are stored together in a private user/pf/scales/current.bin, using a 16-byte format with version magic, two settings words and integrity check. The frame callback restores once and saves 750 ms after the last change, or on the power popup if available. USB disk mode suppresses I/O; failed writes are retried. Invalid or missing files leave defaults intact. Page selection and active notes are not persisted. The build allowlist adds only op1f_read and op1f_write. Desktop mock tests passed; hardware build and storage behavior remain unverified.
 
 V20: played-note green changed to #5A9878 (RGB 90,152,120) in both native SVG and fallback renderer. No other functional changes from v19; persistence format and WHITE default retained.
+
+## v24
+
+Align all ten black-key border shapes with their relocated v23 fill and label layers. No musical or persistence changes.
+
+## v25
+
+Brighten neutral keys to #E0E0E0; change live highlights to #5890BC. Use a native chromatic keyboard view whenever CHORD is enabled; keep FIT-dependent mapping in CHORD OFF. No change to musical behavior.
+
+- v27: detached filled accidental circles, rounded natural-key capsules, relocated accidental labels and matching canvas fallback.
+
+
+V35: single menu page; remove arpeggiator implementation, tick callback, settings controls and tests. Hide SCALE heading/value and ignore ochre turns in fixed-quality CHORD operation. Preserve scale/chord settings through existing record format; unused word written as zero. Four desktop suites pass. Native compilation and hardware verification pending.
+
+V36: replace DIAT chord operation with context-sensitive VOICE presets (18 candidate arrangements). Preserve SCALE selection in SCALE operation. Add signed voicing offsets, eight-tone capacity, exact root tracking independent of inversion, live regeneration, and persisted voice ID. Legacy DIAT settings read as MAJ. No display range folding; MIDI boundary pitches omitted. Four desktop suites pass; native build and hardware pending.
+
+## v43
+
+Renamed MODE to QUALITY in CHORD operation; SCALE unchanged.
+
+## v41–v44
+
+## Changes since v20
+
+- Independent SCALE and CHORD operation; WHITE and MUTE fitting retained, arpeggiator and DIAT removed.
+- Context-sensitive 15-preset chord voicing engine, with live regeneration and silent supplementary fingering.
+- Full-width rounded keyboard, exact-pitch highlights and out-of-range dots.
+- Revised encoder assignments: CHORD, QUALITY, VOICE, PLAY.
+- v44 darkens available non-root SCALE notes from #D8D8D8 to #D2D2D2.
+
+The v44 test archive retained recipe version 43; corrected for the public source. The original supplied test pack retains its internal version.

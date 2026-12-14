@@ -1,8 +1,8 @@
 {
   "name": "scales",
-  "version": 20,
+  "version": 44,
   "interface": 1,
-  "build": "build_scales_v20",
+  "build": "build_scales_v44",
   "sources": [
     "examples/scales/scales.cpp",
     "examples/scales/scales_card.s",
@@ -37,7 +37,7 @@
         "synth_only": false,
         "all_midi": true,
         "shown": null,
-        "tick": "scales_tick",
+        "tick": null,
         "key": "scales_key",
         "run": "scales_run",
         "octave": null,

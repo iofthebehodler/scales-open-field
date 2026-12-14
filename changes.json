@@ -8,6 +8,16 @@
         "Tempo-synchronized arpeggiator with adjustable direction, gate and octave range.",
         "Color-coded keyboard mapping and automatic settings persistence."
       ]
+    },
+    {
+      "version": 44,
+      "items": [
+        "Independent SCALE and CHORD operation; WHITE and MUTE fitting retained, arpeggiator and DIAT removed.",
+        "Context-sensitive 15-preset chord voicing engine, with live regeneration and silent supplementary fingering.",
+        "Full-width rounded keyboard, exact-pitch highlights and out-of-range dots.",
+        "Revised encoder assignments: CHORD, QUALITY, VOICE, PLAY.",
+        "v44 darkens available non-root SCALE notes from #D8D8D8 to #D2D2D2."
+      ]
     }
   ]
 }
