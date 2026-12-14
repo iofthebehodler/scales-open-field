@@ -4,7 +4,7 @@ A scale quantizer and chord generator for the Teenage Engineering OP-1 Field, po
 
 ## Download
 
-**[Download scales.pack (v44)](https://github.com/iofthebehodler/scales-open-field/raw/main/scales.pack)** · [Releases](https://github.com/iofthebehodler/scales-open-field/releases) · [User manual](manual.md)
+**[Download scales.pack (v49)](https://github.com/iofthebehodler/scales-open-field/releases/download/v49/scales.pack)** · [Releases](https://github.com/iofthebehodler/scales-open-field/releases) · [User manual](manual.md)
 
 Requires OP-1 Field OS 1.7.3 with open-field and a compatible `base.pack`. Copy the pack to the `packs` directory in USB disk mode and restart. Back up the previous pack first. If a faulty pack prevents booting, use the open-field HELP-button recovery procedure and remove it. No compilation is needed for the supplied pack.
 
@@ -22,7 +22,7 @@ CHORD
 
 ![CHORD](docs/images/chord.png)
 
-These supplied screenshots illustrate the v43/v44 interface.
+Actual v49 OP-1 Field screenshots supplied after hardware testing.
 
 ## Features and controls
 
@@ -59,13 +59,13 @@ for t in engine integration render persist; do
 done
 ```
 
-All four desktop suites passed for the v44 source. They do not substitute for native compilation and hardware testing.
+All four desktop suites passed for the v49 source. They do not substitute for native compilation and hardware testing.
 
 ## Build identification
 
-Release v44 uses internal pack version 44.
+Release v49 uses internal pack version 49. The supplied compiled pack was tested on hardware by its maintainer and is included byte-for-byte.
 
-SHA-256 of compiled pack: `ea46d539130f069ab62f032103056832b1c8f5984f1ab57949387acb4a1db2b9`.
+SHA-256: `9a7edb74160952401068e4cfaf19b30a52abfd800cf3277bd901e99151a26fed`.
 
 ## Credits and license
 
@@ -78,3 +78,10 @@ Original [MartinfraDD/scales](https://github.com/MartinfraDD/scales/tree/4798612
 - Full-width rounded keyboard, exact-pitch highlights and out-of-range dots.
 - Revised encoder assignments: CHORD, QUALITY, VOICE, PLAY.
 - v44 darkens available non-root SCALE notes from #D8D8D8 to #D2D2D2.
+
+## Changes since v44
+
+- Reduced keyboard brightness: root and other sounding chord tones #D6D6D6, ordinary scale notes #A0A0A0.
+- Increased visual distinction between tonic and other scale notes; held-key blue #72A9D6 unchanged.
+- Refined native menu value size to 18 pixels and adjusted vertical spacing; label size unchanged.
+- Updated screenshots and documentation. Musical controls and engine unchanged.

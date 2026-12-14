@@ -1,10 +1,12 @@
-# Scales v44
-## Changes since v20
+# Scales v49
 
-- Independent SCALE and CHORD operation; WHITE and MUTE fitting retained, arpeggiator and DIAT removed.
-- Context-sensitive 15-preset chord voicing engine, with live regeneration and silent supplementary fingering.
-- Full-width rounded keyboard, exact-pitch highlights and out-of-range dots.
-- Revised encoder assignments: CHORD, QUALITY, VOICE, PLAY.
-- v44 darkens available non-root SCALE notes from #D8D8D8 to #D2D2D2.
+Visual refinement of v44, confirmed on OP-1 Field by the maintainer.
 
-Requires OP-1 Field OS 1.7.3 with open-field and compatible base.pack. The supplied pack retains internal version 43 due to a recipe metadata oversight; the public source recipe now specifies 44. Four desktop regression suites passed.
+- Reduced keyboard brightness: root and other sounding chord tones #D6D6D6, ordinary scale notes #A0A0A0.
+- Increased visual distinction between tonic and other scale notes; held-key blue #72A9D6 unchanged.
+- Refined native menu value size to 18 pixels and adjusted vertical spacing; label size unchanged.
+- Updated screenshots and documentation. Musical controls and engine unchanged.
+
+Requires OS 1.7.3 with open-field and a compatible base.pack. All four desktop regression suites passed. Internal pack version: 49.
+
+SHA-256 of `scales.pack`: `9a7edb74160952401068e4cfaf19b30a52abfd800cf3277bd901e99151a26fed`.

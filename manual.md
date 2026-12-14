@@ -1,4 +1,4 @@
-# Scales — user manual (v44)
+# Scales — user manual (v49)
 
 Select Scales in the OP-1 Field sequencer selection interface. Turn the red encoder to choose SCALE or CHORD. There is one menu page; the arpeggiator has been removed.
 
@@ -19,7 +19,7 @@ FIT: WHITE (default) maps successive physical white keys to successive scale deg
 
 ![MUTE mapping](docs/images/scale-mute.png)
 
-White marks tonic notes, light grey other available notes, dark grey muted keys, and blue sounding notes. The labels show mapped pitches; disabled keys have no label.
+Pale grey (#D6D6D6) marks tonic notes, medium grey (#A0A0A0) other available notes, dark grey muted keys, and blue sounding notes. The labels show mapped pitches; disabled keys have no label.
 
 ## CHORD
 
@@ -40,7 +40,7 @@ The pressed pitch determines the harmonic root, independently of SCALE settings.
 
 Unavailable and duplicate arrangements are skipped; an invalid selection returns to ROOT. Turning CHORD, QUALITY or VOICE while holding a trigger regenerates the chord using the original root and velocity. Up to eight distinct notes can sound for a full 13th with added bass. Notes are not folded into the keyboard range; pitches outside MIDI 0–127 are omitted.
 
-The diagram represents the physical F-to-E two-octave keyboard. Blue marks physically held keys and sounding root pitch classes; white marks other sounding chord tones; dark grey marks inactive keys. Pressing an already-sounding chord tone while its trigger is held allows silent fingering practice; this supplementary key does not generate another chord. Dots beneath the keyboard show distinct sounding pitches below (left) or above (right) the displayed range, capped at three per side. The first dot is blue if that side includes a sounding root; other dots are white. No dots appear when no notes are outside the range or in SCALE operation.
+The diagram represents the physical F-to-E two-octave keyboard. Blue marks physically held keys and sounding root pitch classes; pale grey (#D6D6D6) marks other sounding chord tones; dark grey marks inactive keys. Pressing an already-sounding chord tone while its trigger is held allows silent fingering practice; this supplementary key does not generate another chord. Dots beneath the keyboard show distinct sounding pitches below (left) or above (right) the displayed range, capped at three per side. The first dot is blue if that side includes a sounding root; other dots are pale grey. No dots appear when no notes are outside the range or in SCALE operation.
 
 ## Settings and installation
 

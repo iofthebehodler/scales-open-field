@@ -1,4 +1,4 @@
-// Scales v44: scale quantization and chords, adapted from the MIT-licensed OP-XY Scales player.
+// Scales v49: scale quantization and chords, adapted from the MIT-licensed OP-XY Scales player.
 #include "build_r3_card.h"
 extern "C" const Op1fCard op1f_card_scales OP1F_NAMED("op1f_card_scales");
 #include "scale_engine.h"
@@ -205,7 +205,7 @@ static void update_dots(const unsigned char* states){
 static void paint_dots(void* c,const unsigned char* states){
     const int xs[]={16,31,46,464,449,434};
     for(unsigned i=0;i<6;++i)if(states[i]){
-        unsigned color=states[i]==2?OP1F_COLOUR(114,169,214):OP1F_COLOUR(255,255,255);
+        unsigned color=states[i]==2?OP1F_COLOUR(114,169,214):OP1F_COLOUR(214,214,214);
         for(int y=-5;y<=5;++y){int dx=5;while(dx>0&&dx*dx+y*y>25)--dx;op1f_paint_box(c,xs[i]-dx,192+y,2*dx+1,1,color);}
     }
 }
@@ -239,7 +239,7 @@ static void fallback(const Op1fFrame* f,unsigned s,const unsigned char* active,b
     op1f_paint_box(c,0,0,480,224,0);
     for(int i=0;i<4;++i) {
         centered(c,58+122*i,8,i==0 && ((s>>12)&15)?"chord":i==2 && show_fit?"fit":(!show_fit && i==1?"quality":!show_fit && i==2?"voice":top_labels[i]),colors[i],1);
-        centered(c,58+122*i,26,values[i],colors[i],4);
+        centered(c,58+122*i,23,values[i],colors[i],3);
     }
     for(int i=0;i<24;++i) {
         bool sh=i>=14; int j=i-14;
@@ -248,7 +248,7 @@ static void fallback(const Op1fFrame* f,unsigned s,const unsigned char* active,b
         if(out<0||out>127) out=-1;
         int pitch=out<0?-1:pc(out);
         unsigned state=key_state(out,((s>>12)&15)?12:root,scale,fit,active);
-        const unsigned fills[]={OP1F_COLOUR(64,64,64),OP1F_COLOUR(210,210,210),OP1F_COLOUR(255,255,255),OP1F_COLOUR(114,169,214)};
+        const unsigned fills[]={OP1F_COLOUR(64,64,64),OP1F_COLOUR(160,160,160),OP1F_COLOUR(214,214,214),OP1F_COLOUR(114,169,214)};
         const int centers[]={16,51,85,119,154,188,223,257,292,326,361,395,429,464};
         const int cx=sh?(centers[black_positions[j]]+centers[black_positions[j]+1])>>1:centers[i];
         const int top=sh?56:90, bottom=sh?88:178;

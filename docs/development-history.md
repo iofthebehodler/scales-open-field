@@ -1,3 +1,10 @@
+## v49
+
+- Reduced keyboard brightness: root and other sounding chord tones #D6D6D6, ordinary scale notes #A0A0A0.
+- Increased visual distinction between tonic and other scale notes; held-key blue #72A9D6 unchanged.
+- Refined native menu value size to 18 pixels and adjusted vertical spacing; label size unchanged.
+- Updated screenshots and documentation. Musical controls and engine unchanged.
+
 ## v44
 - Slightly darkened non-root in-scale notes in SCALE mode for improved contrast.
 

@@ -18,6 +18,15 @@
         "Revised encoder assignments: CHORD, QUALITY, VOICE, PLAY.",
         "v44 darkens available non-root SCALE notes from #D8D8D8 to #D2D2D2."
       ]
+    },
+    {
+      "version": 49,
+      "items": [
+        "Reduced keyboard brightness: root and other sounding chord tones #D6D6D6, ordinary scale notes #A0A0A0.",
+        "Increased visual distinction between tonic and other scale notes; held-key blue #72A9D6 unchanged.",
+        "Refined native menu value size to 18 pixels and adjusted vertical spacing; label size unchanged.",
+        "Updated screenshots and documentation. Musical controls and engine unchanged."
+      ]
     }
   ]
 }
