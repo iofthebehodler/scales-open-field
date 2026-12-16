@@ -37,6 +37,15 @@
         "FIND recognizes held chromatic chords and inversions, with conventional symbols and grey-encoder selection of alternate interpretations.",
         "Refined keyboard palette, red menu color and adaptive case-sensitive chord typography; new actual TONES and FIND screenshots."
       ]
+    },
+    {
+      "version": 59,
+      "items": [
+        "FIND shows NAME in place of PLAY when a chord is recognized.",
+        "ROOT or INV 1\u2013INV 6 indicates the inversion below the fourth menu column, following the lowest held pitch and selected interpretation.",
+        "Centered alternate-match dots and all other modes, colors and saved settings are unchanged.",
+        "Updated FIND screenshot and user documentation."
+      ]
     }
   ]
 }

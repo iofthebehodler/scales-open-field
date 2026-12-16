@@ -1,4 +1,4 @@
-// Scales v58: scale quantization and chords, adapted from the MIT-licensed OP-XY Scales player.
+// Scales v59: scale quantization and chords, adapted from the MIT-licensed OP-XY Scales player.
 #include "build_r3_card.h"
 extern "C" const Op1fCard op1f_card_scales OP1F_NAMED("op1f_card_scales");
 #include "scale_engine.h"
@@ -356,12 +356,25 @@ static unsigned display_root(unsigned s) {
     unsigned mode=play_mode(s);
     return (mode==CHORD_MODE||mode==FIND_MODE)?12:mode==TONES_MODE?tones_root(s):s&15;
 }
+// Number inversions by harmonic degree, not sorted pitch class: a ninth
+// remains the fifth chord tone even when voiced below the third.
+static const char* inversion_caption(const FindMatch& m,unsigned bass){
+ static const char* const names[]={"ROOT","INV 1","INV 2","INV 3","INV 4","INV 5","INV 6"};
+ if(bass>=12)return "";
+ int intervals[MAX_TONES];unsigned n=base_intervals(m.chord,m.quality,intervals);
+ for(unsigned i=0;i<n;++i)if(pc((int)m.root+intervals[i])==(int)bass)return names[i];
+ return "";
+}
+static const char* find_inversion(unsigned mode) {
+    return mode==FIND_MODE&&find_count&&find_selected<find_count?
+        inversion_caption(find_matches[find_selected],find_bass):"";
+}
 static const char* menu_label(unsigned s,unsigned i) {
     unsigned mode=play_mode(s);
     if(i==0)return mode==SCALE_MODE?"key":"chord";
     if(i==1)return mode==SCALE_MODE?"scale":"quality";
     if(i==2)return mode==SCALE_MODE?"fit":mode==CHORD_MODE?"voice":"root";
-    return "play";
+    return mode==FIND_MODE&&find_count?"name":"play";
 }
 static const char* menu_value(unsigned s,unsigned i) {
     unsigned mode=play_mode(s),chord=(s>>12)&15,q=(s>>16)&15;
@@ -405,6 +418,8 @@ static void fallback(const Op1fFrame* f,unsigned s,const unsigned char* active,i
         if(pitch>=0) centered(c,cx,sh?68:155,display_names[pitch],state==0?OP1F_COLOUR(176,176,176):OP1F_COLOUR(16,16,16),sh?1:2);
     }
     paint_dots(c,extra);paint_symbol(c,mode);paint_find_dots(c,mode);
+    const char* inv=find_inversion(mode);
+    if(inv[0])centered(c,424,198,inv,OP1F_COLOUR(144,144,144),2);
 }
 extern "C" void scales_frame(const Op1fFrame* f) OP1F_NAMED("scales_frame");
 extern "C" void scales_frame(const Op1fFrame* f) {
@@ -454,6 +469,7 @@ extern "C" void scales_frame(const Op1fFrame* f) {
     bool remap=previous_s!=s || previous_base!=base || find_changed;
     if(remap) {
         update_symbol(mode);
+        op1f_text_set(document,"fi",find_inversion(mode),110,OP1F_CENTRE);
         for(unsigned i=0;i<4;++i) {
             op1f_text_set(document,label_ids[i],menu_label(s,i),110,OP1F_CENTRE);
             const char* val=menu_value(s,i);

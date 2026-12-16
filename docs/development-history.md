@@ -1,3 +1,9 @@
+## v59
+
+- Feature parity with SCALES+ v7: FIND displays NAME instead of PLAY when recognized and ROOT or INV 1–INV 6 below column four.
+- Alternate interpretation dots stay centered. Musical engine and settings unchanged.
+- Maintainer-provided v59 pack and actual device screenshot; four regression suites passed, including 2,316 chord/bass inversion cases.
+
 ## v50–v58
 
 - v50: HDIM quality for 7TH, preserving DIM as fully diminished.

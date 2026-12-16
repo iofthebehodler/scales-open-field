@@ -1,4 +1,4 @@
-# Scales — user manual (v58)
+# Scales — user manual (v59)
 
 Select Scales in the OP-1 Field sequencer selection interface. Turn the red encoder to move between SCALE, TONES, CHORD and FIND. Each mode has a single menu page.
 
@@ -7,7 +7,7 @@ Select Scales in the OP-1 Field sequencer selection interface. Turn the red enco
 | Blue | KEY | CHORD | CHORD | CHORD (readout) |
 | Ochre | SCALE | QUALITY | QUALITY | QUALITY (readout) |
 | Grey | FIT | ROOT | VOICE | ROOT (alternate matches) |
-| Red | PLAY | PLAY | PLAY | PLAY / chord symbol |
+| Red | PLAY | PLAY | PLAY | PLAY / NAME (chord symbol) |
 
 ## SCALE
 
@@ -54,17 +54,17 @@ The diagram represents the physical F-to-E two-octave keyboard. Blue marks physi
 
 ![FIND operation](docs/images/find.webp)
 
-Play arbitrary combinations of chromatic notes. FIND passes them through unchanged and compares the distinct held pitch classes with its chord library. When recognized, the CHORD, QUALITY and ROOT readouts describe the current interpretation and the red PLAY value shows its conventional symbol. Examples: Am7, AbM7, Asus2, B°7 (fully diminished seventh) and Bø7 (half-diminished seventh). With no match, PLAY reads FIND and the other values show dashes. At least three distinct pitch classes are required. Octave doubling does not affect matching.
+Play arbitrary combinations of chromatic notes. FIND passes them through unchanged and compares the distinct held pitch classes with its chord library. When recognized, the CHORD, QUALITY and ROOT readouts describe the current interpretation and the red heading changes from PLAY to NAME, with its conventional chord symbol underneath. Examples: Am7, AbM7, Asus2, B°7 (fully diminished seventh) and Bø7 (half-diminished seventh). With no match, PLAY / FIND returns, the other values show dashes and the inversion readout disappears. At least three distinct pitch classes are required. Octave doubling does not affect matching.
 
-Held notes become grey; held instances of the recognized harmonic root become blue. Inversions are recognized, so the blue root is not necessarily the lowest held note. The lowest note is preferred as a candidate root when valid. If multiple interpretations match, the centered dots indicate the count and current selection. Turn grey to choose another interpretation; the preferred interpretation returns when the pitch-class set or lowest pitch class changes. Blue and ochre are readouts only in FIND.
+Held notes become grey; held instances of the recognized harmonic root become blue. Inversions are recognized, so the blue root is not necessarily the lowest held note. The grey readout beneath the fourth menu column displays ROOT or INV 1–INV 6, indicating the bass note’s harmonic degree within the selected chord. For instance the screenshot shows Dm6 with A as its bass (INV 2). Numbering follows chord-degree order, not sorted pitch class; upper extensions are counted after the ordinary chord tones, and duplicated pitch classes use the earliest matching degree. The lowest note is preferred as a candidate root when valid. If multiple interpretations match, the centered dots indicate the count and current selection. Turn grey to choose another interpretation; the preferred interpretation returns when the pitch-class set or lowest pitch class changes. Blue and ochre are readouts only in FIND.
 
-FIND does not generate additional notes or change shared CHORD/TONES settings.
+FIND does not generate additional notes or change shared CHORD/TONES settings. The TONES root and other mode settings never restrict chord discovery.
 
 ## Settings and installation
 
 Settings are saved automatically after about 750 ms without changes, with USB disk mode excluding writes. SCALE retains its own settings; TONES and CHORD share CHORD and QUALITY, while retaining ROOT and VOICE respectively. The selected PLAY mode is remembered. New versions read valid legacy settings; older versions may not understand new mode or quality selections.
 
-The screenshots for SCALE and CHORD are from v49 and predate the latest palette refinements; the TONES and FIND screenshots are from v58. Current palette: root #C0C0C0, other SCALE/TONES notes #909090, CHORD/FIND sounding-note grey #B8B8B8, blue #72A9D6. See the [README](README.md) for installation, compatibility and recovery.
+The screenshots for SCALE and CHORD are from v49 and predate the latest palette refinements; the TONES screenshot is from v58 and the FIND screenshot is from v59. Current palette: root #C0C0C0, other SCALE/TONES notes #909090, CHORD/FIND sounding-note grey #B8B8B8, blue #72A9D6. See the [README](README.md) for installation, compatibility and recovery.
 
 ## Credits
 
