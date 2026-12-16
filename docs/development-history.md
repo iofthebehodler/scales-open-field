@@ -1,3 +1,13 @@
+## v50–v58
+
+- v50: HDIM quality for 7TH, preserving DIM as fully diminished.
+- v51: TONES mode, shared CHORD/QUALITY, manual or last-played ROOT, and darker SCALE/TONES and CHORD highlights.
+- v52: FIND mode; four-mode order SCALE → TONES → CHORD → FIND; exact pitch-class chord recognition and alternate root selection.
+- v53–v55: case-sensitive chord notation, iterative ambiguity-dot placement, slightly more saturated red menu color.
+- v56: chord notation replaces PLAY value in FIND when recognized; centered ambiguity dots.
+- v57–v58: conventional ° and ø7 glyphs; adaptive full-height chord typography and letter spacing.
+- Public v58 pack supplied and confirmed on OP-1 Field; all four desktop regression suites passed. Existing v49 SCALE/CHORD screenshots retained and new TONES/FIND screenshots added.
+
 ## v49
 
 - Reduced keyboard brightness: root and other sounding chord tones #D6D6D6, ordinary scale notes #A0A0A0.

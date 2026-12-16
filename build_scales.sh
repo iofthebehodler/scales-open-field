@@ -4,7 +4,7 @@ sdk="${1:?Usage: bash build_scales.sh /path/to/open-field}"
 here="$(cd "$(dirname "$0")" && pwd)"
 cd "$sdk"
 mkdir -p examples/scales out
-/bin/cp -f "$here/examples/scales/scales.cpp" "$here/examples/scales/recipe.json" "$here/examples/scales/scale_engine.h" "$here/examples/scales/scales.svg" examples/scales/
+/bin/cp -f "$here/examples/scales/scales.cpp" "$here/examples/scales/recipe.json" "$here/examples/scales/scale_engine.h" "$here/examples/scales/find_symbol_art.h" "$here/examples/scales/scales.svg" examples/scales/
 python3 -I tools/pack_build.py card --recipe examples/scales/recipe.json --out examples/scales/scales_card.s
 python3 -I tools/pack_build.py pictures --recipe examples/scales/recipe.json --out examples/scales/scales_pictures.s
 python3 -I tools/pack_build.py build3 --recipe examples/scales/recipe.json --profile profiles/op1f-1.7.3.json --out out/scales.pack

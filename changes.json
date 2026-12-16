@@ -27,6 +27,16 @@
         "Refined native menu value size to 18 pixels and adjusted vertical spacing; label size unchanged.",
         "Updated screenshots and documentation. Musical controls and engine unchanged."
       ]
+    },
+    {
+      "version": 58,
+      "items": [
+        "Four modes: SCALE, TONES, CHORD and FIND.",
+        "TONES plays ascending single-note chord tones on the white keys; shares CHORD and QUALITY with CHORD, with a manually selectable or last-played ROOT.",
+        "HDIM (half-diminished seventh) available for 7TH.",
+        "FIND recognizes held chromatic chords and inversions, with conventional symbols and grey-encoder selection of alternate interpretations.",
+        "Refined keyboard palette, red menu color and adaptive case-sensitive chord typography; new actual TONES and FIND screenshots."
+      ]
     }
   ]
 }
