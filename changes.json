@@ -46,6 +46,15 @@
         "Centered alternate-match dots and all other modes, colors and saved settings are unchanged.",
         "Updated FIND screenshot and user documentation."
       ]
+    },
+    {
+      "version": 60,
+      "items": [
+        "Swap blue and grey menu roles in TONES, CHORD and FIND.",
+        "Blue controls ROOT in TONES, VOICE in CHORD and alternate root interpretations in FIND; grey selects CHORD or displays its recognized type.",
+        "SCALE, QUALITY, PLAY, musical behavior and settings remain unchanged.",
+        "Replace all four mode screenshots and update the user manual."
+      ]
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "name": "scales",
-  "version": 59,
+  "version": 60,
   "interface": 1,
-  "build": "build_scales_v59",
+  "build": "build_scales_v60",
   "sources": [
     "examples/scales/scales.cpp",
     "examples/scales/scales_card.s",

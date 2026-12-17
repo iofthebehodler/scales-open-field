@@ -1,4 +1,19 @@
-# Scales v59
+# Scales v60
+
+Reorders the harmonic-mode menu columns and swaps their encoder assignments.
+
+- TONES: blue ROOT, ochre QUALITY, grey CHORD.
+- CHORD: blue VOICE, ochre QUALITY, grey CHORD.
+- FIND: blue ROOT (alternate matches), ochre QUALITY and grey CHORD (readouts).
+- SCALE and the red PLAY/NAME column are unchanged.
+- All four device screenshots, README, manual and change history updated.
+- No changes to musical behavior, colors or saved settings.
+
+Requires OP-1 Field OS 1.7.3 with open-field and a compatible base.pack. All four desktop regression suites passed. Internal pack version: 60.
+
+SHA-256 of `scales.pack`: `3afa36491ae6a198ab4dfa4d88008064d371b952cdd13d8bf1e1699152f653be`.
+
+## Previous release: v59
 
 Brings FIND into feature parity with SCALES+ v7 for Open-XY, confirmed by the maintainer on the OP-1 Field.
 

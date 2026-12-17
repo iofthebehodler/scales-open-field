@@ -1,4 +1,4 @@
-// Scales v59: scale quantization and chords, adapted from the MIT-licensed OP-XY Scales player.
+// Scales v60: scale quantization and chords, adapted from the MIT-licensed OP-XY Scales player.
 #include "build_r3_card.h"
 extern "C" const Op1fCard op1f_card_scales OP1F_NAMED("op1f_card_scales");
 #include "scale_engine.h"
@@ -54,16 +54,21 @@ static void refresh_chords(unsigned config);
 static int find_pending;
 static unsigned find_mask,find_bass=12,find_count,find_selected;
 static FindMatch find_matches[MAX_FIND_MATCHES];
+// Physical blue/grey controls swap roles on harmonic pages only.
+static unsigned menu_slot(unsigned mode,unsigned i) {
+    return mode!=SCALE_MODE && (i==0||i==2) ? 2-i : i;
+}
 extern "C" int scales_input(const Op1fInput* e) OP1F_NAMED("scales_input");
 extern "C" int scales_input(const Op1fInput* e) {
     if (e->bytes < 36) return 0;
     if (!e->mine) return 0;
     if(e->what!=OP1F_TURN || e->key>3) return 0;
-    unsigned shift=e->key*4;
     unsigned was=op1f_mask();
     const unsigned page=play_mode(settings);
+    const unsigned knob=menu_slot(page,e->key);
+    unsigned shift=knob*4;
     const bool chord_mode=page==CHORD_MODE, harmonic=page!=SCALE_MODE;
-    if(e->key==2 && chord_mode) {
+    if(knob==2 && chord_mode) {
         unsigned old=settings;
         unsigned voice=step_voice((old>>12)&15,(old>>16)&15,voice_id(old),e->turn>>10);
         settings=(old&~VOICE_MASK)|(voice<<24);
@@ -72,7 +77,7 @@ extern "C" int scales_input(const Op1fInput* e) {
         if(config!=old) refresh_chords(config);
         return 1;
     }
-    if(e->key==3) {
+    if(knob==3) {
         unsigned mode=(unsigned)clamp_setting((int)page+(e->turn>>10),FIND_MODE);
         if(mode && !harmonic) {
             unsigned remembered=(settings>>20)&15;
@@ -92,27 +97,27 @@ extern "C" int scales_input(const Op1fInput* e) {
         op1f_unmask(was); return 1;
     }
     if(page==FIND_MODE) {
-        if(e->key==2) {
+        if(knob==2) {
             int delta=e->turn>>10;
             find_pending=clamp_setting(find_pending+delta+12,24)-12;
         }
         op1f_unmask(was);return 1;
     }
-    if(e->key==2 && page==TONES_MODE) {
+    if(knob==2 && page==TONES_MODE) {
         unsigned root=clamp_setting((int)tones_root(settings)+(e->turn>>10),11);
         settings=with_tones_root(settings,root);
         op1f_unmask(was);return 1;
     }
-    const bool fit_control=e->key==2 && !harmonic;
-    if(e->key==0 && harmonic) shift=12;
+    const bool fit_control=knob==2 && !harmonic;
+    if(knob==0 && harmonic) shift=12;
     if(fit_control) shift=8;
-    if(e->key==1 && harmonic) shift=16;
+    if(knob==1 && harmonic) shift=16;
     unsigned& target=settings;
     const unsigned limits[4]={11,11,6,1};
     unsigned old=target;
-    int minval=harmonic && (e->key==0||e->key==1)?1:0;
-    int maxval=fit_control?1:(harmonic&&e->key==0)?9:(harmonic&&e->key==1)?6:limits[e->key];
-    unsigned next=harmonic && e->key==1 ? step_quality((old>>12)&15,(old>>16)&15,e->turn>>10) : (unsigned)(minval+clamp_setting((int)((old>>shift)&15u)+(e->turn>>10)-minval,maxval-minval));
+    int minval=harmonic && (knob==0||knob==1)?1:0;
+    int maxval=fit_control?1:(harmonic&&knob==0)?9:(harmonic&&knob==1)?6:limits[knob];
+    unsigned next=harmonic && knob==1 ? step_quality((old>>12)&15,(old>>16)&15,e->turn>>10) : (unsigned)(minval+clamp_setting((int)((old>>shift)&15u)+(e->turn>>10)-minval,maxval-minval));
     target=(old & ~(15u<<shift)) | (next<<shift);
     if(harmonic) {
         unsigned q=normalize_quality((target>>12)&15,(target>>16)&15);
@@ -371,6 +376,7 @@ static const char* find_inversion(unsigned mode) {
 }
 static const char* menu_label(unsigned s,unsigned i) {
     unsigned mode=play_mode(s);
+    i=menu_slot(mode,i);
     if(i==0)return mode==SCALE_MODE?"key":"chord";
     if(i==1)return mode==SCALE_MODE?"scale":"quality";
     if(i==2)return mode==SCALE_MODE?"fit":mode==CHORD_MODE?"voice":"root";
@@ -378,6 +384,7 @@ static const char* menu_label(unsigned s,unsigned i) {
 }
 static const char* menu_value(unsigned s,unsigned i) {
     unsigned mode=play_mode(s),chord=(s>>12)&15,q=(s>>16)&15;
+    i=menu_slot(mode,i);
     if(mode==FIND_MODE && i<3){
         if(!find_count)return "-";
         const FindMatch& match=find_matches[find_selected];
@@ -473,7 +480,7 @@ extern "C" void scales_frame(const Op1fFrame* f) {
         for(unsigned i=0;i<4;++i) {
             op1f_text_set(document,label_ids[i],menu_label(s,i),110,OP1F_CENTRE);
             const char* val=menu_value(s,i);
-            bool flat=((i==0&&mode==SCALE_MODE)||(i==2&&(mode==TONES_MODE||mode==FIND_MODE))) && val[1]=='b';
+            bool flat=i==0 && mode!=CHORD_MODE && val[0] && val[1]=='b';
             op1f_text_set(document,value_ids[i],flat?"":menu_value(s,i),110,OP1F_CENTRE);
             if(i==0 || i==2){char letter[2]={val[0],0};op1f_text_set(document,i==0?"vr":"tr",flat?letter:"",110,OP1F_CENTRE);void* part=i==0?root_flat:tones_flat;if(part)op1f_show(part,flat);}
         }

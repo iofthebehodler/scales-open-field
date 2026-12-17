@@ -6,7 +6,7 @@
 extern "C" const Op1fCard op1f_card_scales={};
 int op1f_note_on(const Op1fCard*,unsigned,unsigned,unsigned){return 1;}
 void op1f_note_off(const Op1fCard*,unsigned,unsigned){}
-static bool symbol_nodes[SYMBOL_POSITIONS];static bool find_visible[FIND_DOT_POSITIONS][3];static bool mini_visible[24][3];static bool visible[24][5];static char labels[24][4][8];static bool flats[24][2],rootflat,tonesflat; static char tonesletter[8];
+static bool symbol_nodes[SYMBOL_POSITIONS];static bool find_visible[FIND_DOT_POSITIONS][3];static bool mini_visible[24][3];static bool visible[24][5];static char labels[24][4][8];static bool flats[24][2],rootflat,tonesflat; static char rootletter[8];
 static char inversion[16],fallback_inv[16];
 static char menu[4][2][16]; static unsigned paints; static char heading[16], value[16], dual[5][16];
 void op1f_paint_text(void*,int x,int y,const char* t,unsigned color,int scale){
@@ -17,7 +17,7 @@ void op1f_paint_box(void*,int,int,int,int,unsigned){++paints;}
 void* op1f_picture(const Op1fCard*,const char*){return (void*)1;}
 void* op1f_node(void*,const char* id){if(id[0]=='z'){unsigned i=(id[1]-'0')*100+(id[2]-'0')*10+id[3]-'0';assert(i<SYMBOL_POSITIONS);return &symbol_nodes[i];}if(id[0]=='q'){assert(id[1]>='a'&&(unsigned)(id[1]-'a')<FIND_DOT_POSITIONS&&id[2]>='1'&&id[2]<='2');return &find_visible[id[1]-'a'][id[2]-'0'];}if(id[0]=='m')return &mini_visible[id[1]-'a'][id[2]-'0'];if(id[0]=='v')return &rootflat; if(!strcmp(id,"tf"))return &tonesflat; if(id[2]=='f'||id[2]=='g')return &flats[id[1]-'a'][id[2]=='g'];return &visible[id[1]-'a'][id[2]-'0'];}
 void op1f_show(void* part,int on){*(bool*)part=on;}
-int op1f_text_set(void*,const char* id,const char* t,int width,unsigned align){assert(width>0&&align==OP1F_CENTRE);if((id[0]=='l'||id[0]=='v')&&id[1]>='0'&&id[1]<='3')strcpy(menu[id[1]-'0'][id[0]=='v'],t);const char* ids[]={"hm0","hm1","hf0","hf1","hs"};for(int i=0;i<5;++i)if(!strcmp(id,ids[i]))strcpy(dual[i],t);if(!strcmp(id,"fi"))strcpy(inversion,t);if(!strcmp(id,"tr"))strcpy(tonesletter,t);if(!strcmp(id,"l2"))strcpy(heading,t);if(!strcmp(id,"v2"))strcpy(value,t);if(id[0]=='k'){assert(strlen(t)<8);strcpy(labels[id[1]-'a'][id[2]=='t'?1:id[2]=='e'?2:id[2]=='u'?3:0],t);}return 1;}
+int op1f_text_set(void*,const char* id,const char* t,int width,unsigned align){assert(width>0&&align==OP1F_CENTRE);if((id[0]=='l'||id[0]=='v')&&id[1]>='0'&&id[1]<='3')strcpy(menu[id[1]-'0'][id[0]=='v'],t);const char* ids[]={"hm0","hm1","hf0","hf1","hs"};for(int i=0;i<5;++i)if(!strcmp(id,ids[i]))strcpy(dual[i],t);if(!strcmp(id,"fi"))strcpy(inversion,t);if(!strcmp(id,"vr"))strcpy(rootletter,t);if(!strcmp(id,"l2"))strcpy(heading,t);if(!strcmp(id,"v2"))strcpy(value,t);if(id[0]=='k'){assert(strlen(t)<8);strcpy(labels[id[1]-'a'][id[2]=='t'?1:id[2]=='e'?2:id[2]=='u'?3:0],t);}return 1;}
 static void verify_inversion(const char* expected){assert(!strcmp(inversion,expected));assert(!strcmp(menu[3][0],*expected?"name":"play"));}
 static void verify_symbol(const char* expected){unsigned n=strlen(expected),count=0;for(unsigned i=0;i<SYMBOL_POSITIONS;++i){int pos=(int)symbol_positions[i].offset+(int)n-1;bool on=symbol_positions[i].size==symbol_size(n)&&pos>=0&&!(pos&1)&&(unsigned)(pos/2)<n&&expected[pos/2]==symbol_positions[i].letter;assert(symbol_nodes[i]==on);count+=on;}assert(count==n);if(n)assert(!menu[3][1][0]);}
 static void verify_find_dots(unsigned count,unsigned selected){
@@ -27,7 +27,12 @@ static void verify_find_dots(unsigned count,unsigned selected){
   for(unsigned j=1;j<=2;++j)assert(find_visible[i][j]==(j==expected));
  }
 }
-static void verify(){for(unsigned i=0;i<24;++i){unsigned n=0;for(unsigned j=0;j<5;++j)n+=visible[i][j];assert(n==1);assert((!!labels[i][0][0]+!!labels[i][1][0]+!!labels[i][2][0]+!!labels[i][3][0])==((play_mode(settings)==CHORD_MODE||play_mode(settings)==FIND_MODE)||!visible[i][0]));}}
+static void verify(){
+const unsigned mode=play_mode(settings);
+assert(!tonesflat);
+assert(!strcmp(menu[0][0],mode==SCALE_MODE?"key":mode==CHORD_MODE?"voice":"root"));
+assert(!strcmp(menu[2][0],mode==SCALE_MODE?"fit":"chord"));
+for(unsigned i=0;i<24;++i){unsigned n=0;for(unsigned j=0;j<5;++j)n+=visible[i][j];assert(n==1);assert((!!labels[i][0][0]+!!labels[i][1][0]+!!labels[i][2][0]+!!labels[i][3][0])==((play_mode(settings)==CHORD_MODE||play_mode(settings)==FIND_MODE)||!visible[i][0]));}}
 int main(){Op1fFrame f={40,&op1f_card_scales,(void*)1};
 for(unsigned r=0;r<12;++r)for(unsigned s=0;s<12;++s)for(unsigned fit=0;fit<2;++fit)for(unsigned ch=0;ch<10;++ch){settings=r|(s<<4)|(fit<<8)|(ch<<12);scales_frame(&f);verify();verify_inversion("");}
 settings=10|(9<<4);scales_frame(&f);verify();
@@ -39,7 +44,7 @@ scales_run(0,1);Op1fKey first={32,OP1F_DOWN,0,0,53,100,0,0};scales_key(&first);s
 settings=0;scales_run(0,1);Op1fKey k={32,OP1F_DOWN,0,7,60,100,0,0};scales_key(&k);scales_frame(&f);assert(visible[4][3]&&!visible[17][3]&&!visible[11][3]&&!visible[22][3]);k.what=OP1F_UP;scales_key(&k);scales_frame(&f);assert(visible[4][2]&&visible[17][0]);assert(!strcmp(heading,"fit")&&!strcmp(value,"MUTE"));f.shift=1;scales_frame(&f);assert(!strcmp(heading,"fit")&&!strcmp(value,"MUTE"));f.shift=0;scales_frame(&f);// Exact sounding pitches, including higher octaves and chord extensions.
 settings=0x2100; // C major, WHITE, triad, SCALE
 k.what=OP1F_DOWN;scales_key(&k);scales_frame(&f);
-assert(visible[4][3]);assert(!strcmp(menu[0][0],"chord")&&!strcmp(menu[0][1],"TRIAD")&&!strcmp(menu[3][0],"play")&&!strcmp(menu[3][1],"CHORD"));assert(!strcmp(menu[1][0],"quality")&&!strcmp(menu[1][1],"MAJ")&&!strcmp(heading,"voice")&&!strcmp(value,"ROOT"));f.shift=1;scales_frame(&f);assert(!strcmp(menu[1][0],"quality")&&!strcmp(menu[1][1],"MAJ")&&!strcmp(heading,"voice")&&!strcmp(value,"ROOT"));f.shift=0;
+assert(visible[4][3]);assert(!strcmp(menu[2][0],"chord")&&!strcmp(menu[2][1],"TRIAD")&&!strcmp(menu[3][0],"play")&&!strcmp(menu[3][1],"CHORD"));assert(!strcmp(menu[1][0],"quality")&&!strcmp(menu[1][1],"MAJ")&&!strcmp(menu[0][0],"voice")&&!strcmp(menu[0][1],"ROOT"));f.shift=1;scales_frame(&f);assert(!strcmp(menu[1][0],"quality")&&!strcmp(menu[1][1],"MAJ")&&!strcmp(menu[0][0],"voice")&&!strcmp(menu[0][1],"ROOT"));f.shift=0;
 for(unsigned i=0;i<24;++i)assert(visible[i][4]==(i==6||i==8));
 Op1fKey finger={32,OP1F_DOWN,0,11,64,100,0,0}; scales_key(&finger); scales_frame(&f); assert(visible[4][3]&&visible[6][3]&&visible[8][4]);
 finger.what=OP1F_UP; scales_key(&finger); scales_frame(&f); assert(visible[6][4]&&!visible[6][3]);
@@ -81,9 +86,9 @@ settings=0x110;scales_frame(&f);assert(visible[15][0]&&!strcmp(labels[2][2],"A")
 k.key=7;k.note=60;
 
 settings=0x2100;k.what=OP1F_DOWN;scales_key(&k);finger.what=OP1F_DOWN;scales_key(&finger);k.what=OP1F_UP;scales_key(&k);scales_frame(&f);assert(visible[6][3]&&visible[4][0]&&visible[8][0]);finger.what=OP1F_UP;scales_key(&finger);scales_frame(&f);assert(visible[6][0]);// VOICE visible for every fixed quality; SCALE page unchanged.
-for(unsigned q=1;q<=6;++q){settings=0x2110|(q<<16);scales_frame(&f);assert(!strcmp(menu[2][0],"voice")&&!strcmp(menu[2][1],"ROOT")&&!strcmp(menu[1][0],"quality")&&!strcmp(menu[1][1],qualitynames[q]));}
+for(unsigned q=1;q<=6;++q){settings=0x2110|(q<<16);scales_frame(&f);assert(!strcmp(menu[0][0],"voice")&&!strcmp(menu[0][1],"ROOT")&&!strcmp(menu[1][0],"quality")&&!strcmp(menu[1][1],qualitynames[q]));}
 settings=0x10110;scales_frame(&f);assert(!strcmp(menu[1][0],"scale")&&!strcmp(menu[1][1],"MIN"));
-settings=0x1012100;scales_frame(&f);assert(!strcmp(menu[2][1],"INV1"));
+settings=0x1012100;scales_frame(&f);assert(!strcmp(menu[0][1],"INV1"));
 k.key=7;k.note=60;k.what=OP1F_DOWN;scales_key(&k);scales_frame(&f);
 assert(visible[4][3]&&visible[6][4]&&visible[8][4]&&visible[11][3]);
 for(unsigned i=0;i<24;++i)if(i!=4&&i!=6&&i!=8&&i!=11)assert(visible[i][0]);
@@ -97,44 +102,44 @@ for(int base=0;base<=127;++base){unsigned char snd[128]={},states[6];for(int n=0
 settings=0xB012100;k.what=OP1F_DOWN;scales_key(&k);scales_frame(&f);assert(mini_visible[0][2]);
 k.what=OP1F_UP;scales_key(&k);scales_frame(&f);for(unsigned i=0;i<6;++i)for(unsigned j=0;j<3;++j)assert(!mini_visible[i][j]);
 settings=0x73100;k.key=7;k.note=60;k.what=OP1F_DOWN;scales_key(&k);scales_frame(&f);
-assert(!strcmp(menu[0][1],"7TH")&&!strcmp(menu[1][1],"HDIM")&&!strcmp(menu[2][1],"ROOT"));
+assert(!strcmp(menu[2][1],"7TH")&&!strcmp(menu[1][1],"HDIM")&&!strcmp(menu[0][1],"ROOT"));
 for(unsigned i=0;i<24;++i)assert(visible[i][4]==(i==18||i==19||i==21));
 assert(visible[4][3]);k.what=OP1F_UP;scales_key(&k);scales_frame(&f);
 for(unsigned i=0;i<24;++i)assert(visible[i][0]);
-// TONES uses physical white-key mapping, distinct root shading, and a grey ROOT control.
+// TONES uses physical white-key mapping, distinct root shading, and a blue ROOT control.
 settings=0x12300;scales_frame(&f);verify();
-assert(!strcmp(menu[0][1],"TRIAD")&&!strcmp(menu[1][1],"MAJ")&&!strcmp(heading,"root")&&!strcmp(value,"C")&&!strcmp(menu[3][1],"TONES"));
+assert(!strcmp(menu[2][1],"TRIAD")&&!strcmp(menu[1][1],"MAJ")&&!strcmp(menu[0][0],"root")&&!strcmp(menu[0][1],"C")&&!strcmp(menu[3][1],"TONES"));
 assert(visible[4][2]&&visible[7][2]&&visible[10][2]&&visible[13][2]&&visible[5][1]&&visible[6][1]);
 for(unsigned i=14;i<24;++i)assert(visible[i][0]&&!labels[i][0][0]&&!labels[i][1][0]&&!labels[i][2][0]&&!labels[i][3][0]);
 k.key=9;k.note=62;k.what=OP1F_DOWN;scales_key(&k);scales_frame(&f);assert(visible[5][3]&&!visible[6][3]);
 k.what=OP1F_UP;scales_key(&k);scales_frame(&f);assert(visible[5][1]);
-settings=with_tones_root(settings,3);scales_frame(&f);assert(!strcmp(heading,"root")&&tonesflat&&!rootflat&&!strcmp(tonesletter,"E")&&!value[0]);
+settings=with_tones_root(settings,3);scales_frame(&f);assert(!strcmp(menu[0][0],"root")&&rootflat&&!tonesflat&&!strcmp(rootletter,"E")&&!menu[0][1][0]);
 assert(visible[4][2]&&flats[4][0]&&!strcmp(labels[4][2],"E"));verify();
-settings&=~TONES_BIT;scales_frame(&f);assert(!tonesflat&&!strcmp(heading,"voice"));
-settings|=TONES_BIT;scales_frame(&f);assert(tonesflat);
+settings&=~TONES_BIT;scales_frame(&f);assert(!rootflat&&!tonesflat&&!strcmp(menu[0][0],"voice"));
+settings|=TONES_BIT;scales_frame(&f);assert(rootflat&&!tonesflat);
 // FIND: no generated root in idle/dyad, ambiguous C6/Am7 root highlight and dots.
-settings=0x12500;scales_frame(&f);assert(!strcmp(menu[3][1],"FIND")&&!strcmp(menu[0][1],"-")&&!strcmp(menu[1][1],"-")&&!strcmp(value,"-"));
+settings=0x12500;scales_frame(&f);assert(!strcmp(menu[3][1],"FIND")&&!strcmp(menu[0][1],"-")&&!strcmp(menu[1][1],"-")&&!strcmp(menu[2][1],"-"));
 verify_symbol("");verify_inversion("");for(unsigned i=0;i<FIND_DOT_POSITIONS;++i)assert(!find_visible[i][1]&&!find_visible[i][2]);
 int find_keys[]={7,11,14,16};unsigned find_pitches[]={60,64,67,69};
 for(unsigned i=0;i<4;++i){k.key=find_keys[i];k.note=find_pitches[i];k.what=OP1F_DOWN;scales_key(&k);scales_frame(&f);if(i<2){assert(!find_count&&visible[4][4]&&!strcmp(menu[3][1],"FIND"));verify_symbol("");}}
 assert(find_count==2&&visible[4][3]&&visible[6][4]&&visible[8][4]&&visible[9][4]);
-assert(!strcmp(menu[0][1],"6TH")&&!strcmp(menu[1][1],"MAJ")&&!strcmp(value,"C"));
+assert(!strcmp(menu[2][1],"6TH")&&!strcmp(menu[1][1],"MAJ")&&!strcmp(menu[0][1],"C"));
 verify_find_dots(2,0);verify_symbol("C6");verify_inversion("ROOT");
-Op1fInput turn={36,OP1F_TURN,2,1024,0,0,0,1};scales_input(&turn);scales_frame(&f);
-assert(!strcmp(menu[0][1],"7TH")&&!strcmp(menu[1][1],"MIN")&&!strcmp(value,"A")&&visible[4][4]&&visible[9][3]);
+Op1fInput turn={36,OP1F_TURN,0,1024,0,0,0,1};scales_input(&turn);scales_frame(&f);
+assert(!strcmp(menu[2][1],"7TH")&&!strcmp(menu[1][1],"MIN")&&!strcmp(menu[0][1],"A")&&visible[4][4]&&visible[9][3]);
 verify_find_dots(2,1);verify_symbol("Am7");verify_inversion("INV 1");
 for(unsigned i=0;i<4;++i){k.key=find_keys[i];k.note=find_pitches[i];k.what=OP1F_UP;scales_key(&k);}
-scales_frame(&f);assert(!find_count&&!strcmp(value,"-")&&!strcmp(menu[3][1],"FIND"));
+scales_frame(&f);assert(!find_count&&!strcmp(menu[0][1],"-")&&!strcmp(menu[3][1],"FIND"));
 verify_symbol("");verify_inversion("");for(unsigned i=0;i<FIND_DOT_POSITIONS;++i)assert(!find_visible[i][1]&&!find_visible[i][2]);
 // Flat root and unique/ambiguous handling: Eb major.
 unsigned ep[]={63,67,70};int ek[]={10,14,17};
 for(unsigned i=0;i<3;++i){k.key=ek[i];k.note=ep[i];k.what=OP1F_DOWN;scales_key(&k);}
-scales_frame(&f);assert(find_count>=1&&tonesflat&&!strcmp(tonesletter,"E")&&visible[18][3]);verify_symbol("Eb");verify_inversion("ROOT");
+scales_frame(&f);assert(find_count>=1&&rootflat&&!tonesflat&&!strcmp(rootletter,"E")&&visible[18][3]);verify_symbol("Eb");verify_inversion("ROOT");
 for(unsigned i=0;i<3;++i){k.key=ek[i];k.note=ep[i];k.what=OP1F_UP;scales_key(&k);}
 // B half-diminished seventh, B-D-F-A, from device screenshot.
 unsigned bp[]={59,62,65,69};int bk[]={6,9,12,16};
 for(unsigned i=0;i<4;++i){k.key=bk[i];k.note=bp[i];k.what=OP1F_DOWN;scales_key(&k);}
-scales_frame(&f);assert(!strcmp(menu[0][1],"7TH")&&!strcmp(menu[1][1],"HDIM")&&!strcmp(value,"B"));verify_symbol("Bh7");verify_inversion("ROOT");
+scales_frame(&f);assert(!strcmp(menu[2][1],"7TH")&&!strcmp(menu[1][1],"HDIM")&&!strcmp(menu[0][1],"B"));verify_symbol("Bh7");verify_inversion("ROOT");
 for(unsigned i=0;i<4;++i){k.key=bk[i];k.note=bp[i];k.what=OP1F_UP;scales_key(&k);}
 scales_frame(&f);assert(!strcmp(menu[3][1],"FIND"));verify_symbol("");
 settings=0x10100;scales_frame(&f);assert(!tonesflat&&!strcmp(menu[3][1],"SCALE"));verify_symbol("");verify_inversion("");for(unsigned i=0;i<FIND_DOT_POSITIONS;++i)assert(!find_visible[i][1]&&!find_visible[i][2]);

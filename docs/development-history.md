@@ -1,3 +1,7 @@
+## v60
+
+Swap blue and grey menu roles in TONES, CHORD and FIND: blue selects ROOT, VOICE or alternate interpretations respectively; grey selects/displays CHORD. Flat root labels render in blue. SCALE, QUALITY, PLAY, musical engine, colors and saved settings are unchanged. New device screenshots for all four modes.
+
 ## v59
 
 - Feature parity with SCALES+ v7: FIND displays NAME instead of PLAY when recognized and ROOT or INV 1–INV 6 below column four.
